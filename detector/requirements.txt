@@ -1,0 +1,8 @@
+# Runtime dependencies for the full detection pipeline (`tvds-edge run`).
+# Install with: pip install -r requirements.txt && pip install -e . --no-deps
+ultralytics>=8.1
+opencv-python-headless>=4.8
+easyocr>=1.7.1
+numpy>=1.24
+requests>=2.31
+python-dotenv>=1.0

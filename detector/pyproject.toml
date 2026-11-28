@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tvds-edge"
+description = "Edge detection service for the Traffic Violation Detection System: detects violations on a CCTV feed and reports them to the cloud API."
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["version"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+]
+# Core dependencies are enough for `simulate`, `flush` and `heartbeat`.
+dependencies = [
+    "numpy>=1.24",
+    "requests>=2.31",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+# Required for `tvds-edge run` (the actual detection pipeline).
+vision = [
+    "ultralytics>=8.1",
+    "opencv-python-headless>=4.8",
+    "easyocr>=1.7.1",
+]
+# Optional: nicer evidence images for `tvds-edge simulate` when OpenCV is absent.
+simulate = ["Pillow>=10.0"]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "responses>=0.25",
+]
+
+[project.scripts]
+tvds-edge = "tvds_edge.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "tvds_edge.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # bugbear
+    "SIM", # simplify
+    "PT",  # pytest style
+    "RUF", # ruff-specific
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["tvds_edge"]
+known-local-folder = ["conftest"]

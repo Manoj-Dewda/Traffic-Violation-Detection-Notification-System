@@ -1,0 +1,4 @@
+# Test / lint tooling. The test suite does NOT need torch, ultralytics or easyocr.
+pytest>=8.0
+ruff>=0.6
+responses>=0.25
