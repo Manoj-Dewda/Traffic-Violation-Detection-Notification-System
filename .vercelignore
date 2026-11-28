@@ -1,0 +1,6 @@
+# The edge detector runs on roadside hardware, not on Vercel.
+detector/
+tests/
+playwright-report/
+test-results/
+coverage/
